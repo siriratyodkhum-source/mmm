@@ -1,0 +1,323 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>ร้านค้า</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+<link href="https://fonts.googleapis.com/css?family=Prompt" rel="stylesheet">
+ 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body  style="font-family: Prompt; font-size: 22px">
+	
+	<!-- แทรกแท็ก canvas สำหรับทำพื้นหลัง -->
+<canvas id="starfield"></canvas>
+
+<style>
+  /* ตั้งค่าให้ canvas เป็นพื้นหลังเต็มหน้าจอ */
+  #starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1; /* ส่งไปไว้ด้านหลังสุด */
+    background: #fff5f5; /* สีพื้นหลังแดงอ่อนนุ่มนวล */
+  }
+</style>
+
+<script>
+  const canvas = document.getElementById('starfield');
+  const ctx = canvas.getContext('2d');
+
+  let width, height;
+  let stars = [];
+  const numStars = 120; // จำนวนดวงดาว
+
+  // ปรับขนาด Canvas ให้เต็มจอ
+  function resizeCanvas() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+
+  // สร้างข้อมูลดวงดาว
+  function createStars() {
+    stars = [];
+    for (let i = 0; i < numStars; i++) {
+      stars.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 2 + 0.5, // ขนาดดาวดวงเล็ก (0.5 - 2.5px)
+        speedY: Math.random() * 0.3 + 0.1, // ความเร็วในการลอยขึ้น
+        alpha: Math.random(), // ความโปร่งแสง
+        twinkleSpeed: Math.random() * 0.02 + 0.005 // ความเร็วในการกระพริบ
+      });
+    }
+  }
+
+  // วาดและอัปเดตการเคลื่อนไหวของดาว
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+
+    stars.forEach(star => {
+      // อัปเดตตำแหน่ง (ให้ดาวลอยขึ้นช้าๆ)
+      star.y -= star.speedY;
+      if (star.y < 0) {
+        star.y = height;
+        star.x = Math.random() * width;
+      }
+
+      // อัปเดตการกระพริบ
+      star.alpha += star.twinkleSpeed;
+      if (star.alpha > 1 || star.alpha < 0.2) {
+        star.twinkleSpeed = -star.twinkleSpeed;
+      }
+
+      // วาดดวงดาวโทนสีแดงอ่อน
+      ctx.beginPath();
+      ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(239, 111, 126, ${Math.max(0, star.alpha)})`; // โทนสีแดงอ่อน/ชมพูอมแดง
+      ctx.shadowBlur = 6;
+      ctx.shadowColor = 'rgba(255, 154, 162, 0.8)'; // เอฟเฟกต์เรืองแสงสีแดงอ่อน
+      ctx.fill();
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  // เริ่มต้นทำงาน
+  window.addEventListener('resize', () => {
+    resizeCanvas();
+    createStars();
+  });
+
+  resizeCanvas();
+  createStars();
+  animate();
+</script>
+	
+ <style>
+	 
+	 body {
+    background-image: url('Geiiillll.jpg'); /* เปลี่ยนเป็น path หรือชื่อไฟล์รูปที่ 2 ของคุณ */
+    background-size: cover;                      /* ปรับรูปให้เต็มหน้าจอพอดี */
+    background-repeat: no-repeat;                /* ไม่ให้รูปซ้ำ */
+    background-attachment: fixed;                /* ให้พื้นหลังอยู่กับที่เมื่อเลื่อนหน้าเว็บ */
+    background-position: center;                 /* จัดรูปให้อยู่ตรงกลาง */
+}
+	 
+  .card-img-overlay { pointer-events: none; }
+  .bg-primary {
+    background: linear-gradient(135deg, #2d0000, #dc0000) !important; 
+  }
+  .btn-primary {
+    background-color: #6f42c1 !important; 
+    border-color: #6f42c1 !important;
+  }
+  .btn-primary:hover {
+    background-color: #5a32a3 !important; 
+    border-color: #5a32a3 !important;
+  }
+</style>
+	<div class="container-fluid p-0"> 
+  <nav class="navbar navbar-expand-lg bg-primary mb-2" data-bs-theme="dark">
+<div class="container-fluid">
+  <a class="navbar-brand" href="index.html">
+  <img src="images/LOGO-removebg-preview.png" alt="Logo" style="height:60px; width: auto;">
+  </a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarScroll">
+    <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+   <li class="nav-item">
+     <a class="nav-link active" aria-current="page" href="Home1.html">ร้านค้า</a>
+   </li>	
+    </ul>
+	  
+  
+    <form class="d-flex" role="search">
+   <a href="1.html" class="btn btn-outline-light">เข้าสู่ระบบ</a>
+    </form>
+  </div>
+   </div>
+ </nav>
+ </div>
+	
+ <div class="container mb-4">		
+<div id="carouselExampleIndicators"
+     class="carousel slide w-60 mx-auto"
+     data-bs-ride="carousel"
+     data-bs-interval="3000"
+     data-bs-wrap="true">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+	<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
+	<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button> 
+  </div>
+  <div class="carousel-inner mt-4">
+    <div class="carousel-item active">
+      <img src="images/action.jpg" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="images/car.jpg" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="images/horror.jpg" class="d-block w-100" alt="...">
+    </div>
+	<div class="carousel-item">
+      <img src="images/lol.jpg" class="d-block w-100" alt="...">
+    </div>
+	<div class="carousel-item">
+      <img src="images/survival.jpg" class="d-block w-100" alt="...">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+</div> 
+
+	 <br>
+	<div class="container-fluid bg-primary py-2 text-center w-100 ">
+  <div class="d-flex justify-content-center align-items-center gap-2">
+    <button type="button" class="btn btn-danger btn-sm px-5 me-3">สยองขวัญ</button>
+    <button type="button" class="btn btn-danger btn-sm px-5 me-3">เอาชีวิตรอด</button>
+	<button type="button" class="btn btn-danger btn-sm px-5 me-3">รถแข่ง</button>
+	<button type="button" class="btn btn-danger btn-sm px-5 me-3">วางแผน</button>
+	<button type="button" class="btn btn-danger btn-sm px-5 me-3">แอคชั่น
+</button>
+	<br>
+  </div>
+</div>
+		<!-- จัดให้อยู่ตรงกลางด้วย text-center -->
+<div class="text-center my-3">
+    <span class="fw-bolder fw-bold fs-3">เกมแนะนำ</span>
+</div>
+	 <div class="card-group g-0 justify-content-center">
+  
+  <!-- การ์ดที่ 1 -->
+  <div class="card" style="width: 258px; flex: none;">
+    <img src="images/cities-skylines-ii-cover.jpg" width="258" height="343" alt="">
+    <div class="card-body p-2">
+      <h5 class="card-title mb-1">Cities: Skylines II</h5>
+      <p class="card-text mb-2">299.90฿</p>
+      <a href="#" class="btn btn-primary">ซื้อ</a>
+    </div>
+  </div>
+
+  <!-- การ์ดที่ 2 -->
+  <div class="card" style="width: 258px; flex: none;">
+    <img src="images/apps.57921.13913179094391197.48e0c780-4669-4067-951d-a9b01b9fc923.jpg" width="258" height="343" alt="">
+    <div class="card-body p-2">
+      <h5 class="card-title mb-1">Shift At Midnight</h5>
+      <p class="card-text mb-2">458.50฿</p>
+      <a href="#" class="btn btn-primary">ซื้อ</a>
+    </div>
+  </div>
+
+  <!-- การ์ดที่ 3 -->
+  <div class="card" style="width: 258px; flex: none;">
+    <img src="images/Spider-Man_PS4_cover.jpg" width="258" height="343" alt="">
+    <div class="card-body p-2">
+      <h5 class="card-title mb-1">Marvel’s Spider-Man</h5>
+      <p class="card-text mb-2">325.50฿</p>
+      <a href="#" class="btn btn-primary">ซื้อ</a>
+    </div>
+  </div>
+
+  <!-- การ์ดที่ 4 -->
+  <div class="card" style="width: 258px; flex: none;">
+    <img src="images/images.jpg" width="258" height="343" alt="">
+    <div class="card-body p-2">
+      <h5 class="card-title mb-1">The Crew Motorfest</h5>
+      <p class="card-text mb-2">125.50฿</p>
+      <a href="#" class="btn btn-primary">ซื้อ</a>
+    </div>
+  </div>
+
+  <!-- การ์ดที่ 5 -->
+  <div class="card" style="width: 258px; flex: none;">
+    <img src="images/images (1).jpg" width="258" height="343" alt="">
+    <div class="card-body p-2">
+      <h5 class="card-title mb-1">Rust</h5>
+      <p class="card-text mb-2">99.50฿</p>
+      <a href="#" class="btn btn-primary">ซื้อ</a>
+    </div>
+  </div>
+</div>
+	
+	<div class="text-center my-3">
+    <span class="fw-bolder fw-bold fs-3">เกมขายดี</span>
+</div>
+	 <div class="card-group g-0 justify-content-center">
+  
+  <!-- การ์ดที่ 1 -->
+  <div class="card" style="width: 258px; flex: none;">
+    <img src="images/palworld-game-poster.png" width="258" height="343" alt="">
+    <div class="card-body p-2">
+      <h5 class="card-title mb-1">Palworld</h5>
+      <p class="card-text mb-2">590฿</p>
+      <a href="#" class="btn btn-primary">ซื้อ</a>
+    </div>
+  </div>
+
+  <!-- การ์ดที่ 2 -->
+  <div class="card" style="width: 258px; flex: none;">
+    <img src="images/tile.png" width="258" height="343" alt="">
+    <div class="card-body p-2">
+      <h5 class="card-title mb-1">Grand Theft Auto V Legacy</h5>
+      <p class="card-text mb-2">995฿</p>
+      <a href="#" class="btn btn-primary">ซื้อ</a>
+    </div>
+  </div>
+
+  <!-- การ์ดที่ 3 -->
+  <div class="card" style="width: 258px; flex: none;">
+    <img src="images/9729721619381387.png" width="258" height="343" alt="">
+    <div class="card-body p-2">
+      <h5 class="card-title mb-1">The Isle</h5>
+      <p class="card-text mb-2">400฿</p>
+      <a href="#" class="btn btn-primary">ซื้อ</a>
+    </div>
+  </div>
+
+  <!-- การ์ดที่ 4 -->
+  <div class="card" style="width: 258px; flex: none;">
+    <img src="images/starsand-island-1717144536843.png" width="258" height="343" alt="">
+    <div class="card-body p-2">
+      <h5 class="card-title mb-1">Starsand Island</h5>
+      <p class="card-text mb-2">575.20฿</p>
+      <a href="#" class="btn btn-primary">ซื้อ</a>
+    </div>
+  </div>
+
+  <!-- การ์ดที่ 5 -->
+  <div class="card" style="width: 258px; flex: none;">
+    <img src="images/coafj3.png" width="258" height="343" alt="">
+    <div class="card-body p-2">
+      <h5 class="card-title mb-1">Ragnarok: The New World</h5>
+      <p class="card-text mb-2">ฟรี</p>
+      <a href="#" class="btn btn-primary">ซื้อ</a>
+    </div>
+  </div>
+</div>
+<br>
+		
+ <div class="footer bg-primary text-light py-3 text-center">&copy;2026 By ANF</div>
+ 
+ 
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</body>
+</html>
+

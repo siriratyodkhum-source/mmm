@@ -1,0 +1,410 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>เข้าสู่ระบบ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+<link href="https://fonts.googleapis.com/css?family=Prompt" rel="stylesheet">
+ 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body  style="font-family: Prompt; font-size: 22px">
+	
+	<!-- แทรกแท็ก canvas สำหรับทำพื้นหลัง -->
+<canvas id="starfield"></canvas>
+
+<style>
+  /* ตั้งค่าให้ canvas เป็นพื้นหลังเต็มหน้าจอ */
+  #starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1; /* ส่งไปไว้ด้านหลังสุด */
+    background: #fff5f5; /* สีพื้นหลังแดงอ่อนนุ่มนวล */
+  }
+</style>
+
+<script>
+  const canvas = document.getElementById('starfield');
+  const ctx = canvas.getContext('2d');
+
+  let width, height;
+  let stars = [];
+  const numStars = 120; // จำนวนดวงดาว
+
+  // ปรับขนาด Canvas ให้เต็มจอ
+  function resizeCanvas() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+
+  // สร้างข้อมูลดวงดาว
+  function createStars() {
+    stars = [];
+    for (let i = 0; i < numStars; i++) {
+      stars.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 2 + 0.5, // ขนาดดาวดวงเล็ก (0.5 - 2.5px)
+        speedY: Math.random() * 0.3 + 0.1, // ความเร็วในการลอยขึ้น
+        alpha: Math.random(), // ความโปร่งแสง
+        twinkleSpeed: Math.random() * 0.02 + 0.005 // ความเร็วในการกระพริบ
+      });
+    }
+  }
+
+  // วาดและอัปเดตการเคลื่อนไหวของดาว
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+
+    stars.forEach(star => {
+      // อัปเดตตำแหน่ง (ให้ดาวลอยขึ้นช้าๆ)
+      star.y -= star.speedY;
+      if (star.y < 0) {
+        star.y = height;
+        star.x = Math.random() * width;
+      }
+
+      // อัปเดตการกระพริบ
+      star.alpha += star.twinkleSpeed;
+      if (star.alpha > 1 || star.alpha < 0.2) {
+        star.twinkleSpeed = -star.twinkleSpeed;
+      }
+
+      // วาดดวงดาวโทนสีแดงอ่อน
+      ctx.beginPath();
+      ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(239, 111, 126, ${Math.max(0, star.alpha)})`; // โทนสีแดงอ่อน/ชมพูอมแดง
+      ctx.shadowBlur = 6;
+      ctx.shadowColor = 'rgba(255, 154, 162, 0.8)'; // เอฟเฟกต์เรืองแสงสีแดงอ่อน
+      ctx.fill();
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  // เริ่มต้นทำงาน
+  window.addEventListener('resize', () => {
+    resizeCanvas();
+    createStars();
+  });
+
+  resizeCanvas();
+  createStars();
+  animate();
+</script>
+	
+ <style>
+  .card-img-overlay { pointer-events: none; }
+  .bg-primary {
+    background: linear-gradient(135deg, #2d0000, #dc0000) !important; 
+  }
+  .btn-primary {
+    background-color: #6f42c1 !important; 
+    border-color: #6f42c1 !important;
+  }
+  .btn-primary:hover {
+    background-color: #5a32a3 !important; 
+    border-color: #5a32a3 !important;
+  }
+</style>
+    <div class="container-fluid p-0"> 
+  <nav class="navbar navbar-expand-lg bg-primary mb-2" data-bs-theme="dark">
+<div class="container-fluid">
+  <a class="navbar-brand" href="index.html">
+  <img src="images/LOGO-removebg-preview.png" alt="Logo" style="height:60px; width: auto;">
+  </a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarScroll">
+    <!-- บรรทัดที่ 38: เปลี่ยน me-auto เป็น mx-auto -->
+<ul class="navbar-nav mx-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+    <li class="nav-item">
+        <!-- บรรทัดที่ 40: เปลี่ยน light เป็น text-white -->
+        <span class="fw-bolder text-white fs-3">เข้าสู่ระบบ</span>
+    </li>
+</ul>
+      
+  
+   <form class="d-flex" role="search">
+   <a href="สมัคสมาชิค.html" class="btn btn-outline-light">สมัคสมาชิก</a>
+    </form>
+  </div>
+   </div>
+ </nav>
+		
+	  <!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <!-- Bootstrap CSS -->
+    <link href="bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="all.min.css" rel="stylesheet">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', 'Prompt', sans-serif;
+            background: transparent;
+        }
+
+        /* การ์ด Login */
+        .auth-card {
+            background: #ffffff;
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        /* ไอคอนโปรไฟล์วงกลมด้านบน */
+        .profile-icon-wrapper {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, #f082ac, #7b52e2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 16px rgba(123, 82, 226, 0.3);
+        }
+
+        .profile-icon-wrapper i {
+            font-size: 45px;
+            color: #ffffff;
+        }
+
+        .auth-title {
+            font-weight: 600;
+            color: #2b2b36;
+            margin-bottom: 25px;
+        }
+
+        .form-label-custom {
+            font-size: 14px;
+            font-weight: 500;
+            color: #4a4a5a;
+            margin-bottom: 6px;
+        }
+
+        /* ช่อง Input */
+        .input-group-custom {
+            background-color: #f8fafc;
+            border-radius: 12px;
+            border: 1px solid #e1e7ef;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03);
+            display: flex;
+            align-items: center;
+            padding: 4px 15px;
+            margin-bottom: 18px;
+        }
+
+        .input-group-custom i {
+            color: #8c8c9e;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+
+        .input-group-custom .form-control {
+            border: none;
+            background: transparent;
+            box-shadow: none;
+            font-size: 14px;
+            color: #333;
+            padding: 10px 0;
+        }
+
+        .input-group-custom .form-control::placeholder {
+            color: #a0a0b0;
+        }
+
+        .forgot-link {
+            font-size: 12px;
+            color: #6c5ce7;
+            text-decoration: none;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ปุ่มกด Gradient */
+        .btn-gradient-purple {
+            background: linear-gradient(90deg, #6c5ce7, #5142d1);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-weight: 600;
+            padding: 12px;
+            width: 100%;
+            box-shadow: 0 8px 15px rgba(108, 92, 231, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient-purple:hover {
+            opacity: 0.95;
+            transform: translateY(-2px);
+            color: #fff;
+        }
+
+        /* เส้นแบ่ง Or continue with */
+        .divider {
+            position: relative;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: #d1d5db;
+            z-index: 1;
+        }
+
+        .divider span {
+            position: relative;
+            z-index: 2;
+            background-color: #ffffff;
+            padding: 0 12px;
+            font-size: 12px;
+            color: #8c8c9e;
+        }
+
+        /* ปุ่ม Social Login วงกลม */
+        .social-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            border: 1px solid #e1e7ef;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: transform 0.2s;
+        }
+
+        .social-btn:hover {
+            transform: scale(1.08);
+        }
+
+        .switch-text {
+            font-size: 13px;
+            color: #555;
+            margin-top: 25px;
+        }
+
+        .switch-text a {
+            color: #4834d4;
+            font-weight: 600;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Section Login Only -->
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="auth-card text-center">
+                    
+                    <h3 class="auth-title">Login</h3>
+
+ <form id="loginForm">
+  <!-- Email -->
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <div class="input-group">
+      <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+      <input type="email" class="form-control" id="loginEmail" name="email" placeholder="Enter your email" required>
+    </div>
+  </div>
+
+  <!-- Password -->
+  <div class="mb-3">
+    <label class="form-label">Password</label>
+    <div class="input-group">
+      <span class="input-group-text"><i class="fas fa-lock"></i></span>
+      <input type="password" class="form-control" id="loginPassword" name="password" placeholder="Enter your password" required>
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-danger w-100">Sign In</button>
+</form>
+<script>
+  document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    alert("เข้าสู่ระบบสำเร็จ!");
+    window.location.href = "Home1.html"; // เปลี่ยนชื่อไฟล์ตรงนี้
+  });
+</script>
+<!-- แปะ Script นี้ไว้ล่างสุดของ 1.html (ก่อน </body>) -->
+<script>
+  document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  
+  // กรณีที่มีชื่อเก็บไว้อยู่แล้ว หรือใช้อีเมลเป็นชื่อแสดงผล
+  const email = document.getElementById("loginEmail").value;
+  const savedName = localStorage.getItem("username") || email.split('@')[0];
+  
+  localStorage.setItem("username", savedName);
+  
+  alert("เข้าสู่ระบบสำเร็จ!");
+  window.location.href = "Home1.html";
+});
+</script>
+
+                    <!-- Divider -->
+                    <div class="divider">
+                        <span>or continue with</span>
+                    </div>
+
+                    <!-- Social Icons -->
+                    <div class="d-flex justify-content-center">
+                        <a href="https://accounts.google.com/AccountChooser?prompt=select_account" target="_blank" class="social-btn">
+                            <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                        </a>
+                        <a href="https://www.facebook.com/your-profile-or-page" target="_blank" class="social-btn">
+    <i class="fab fa-facebook-f text-primary fs-5"></i>
+</a>
+                    </div>
+
+                    <!-- Footer Link -->
+                    <p class="switch-text mb-0">Not registered yet? <a href="#">Sign Up &gt;</a></p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="bootstrap.bundle.min.js"></script>
+</body>
+</html>
+   
+ <div class="footer bg-primary text-light py-3 text-center">&copy;2026</div>
+ 
+ </div>
+ 
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
